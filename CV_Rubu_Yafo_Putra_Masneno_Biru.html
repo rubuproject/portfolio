@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubu Yafo Putra Masneno — Curriculum Vitae</title>
+<style>
+  :root {
+    --blue: #2e86de;
+    --blue-dark: #1b5fa8;
+    --blue-soft: #eaf3fc;
+    --dark: #242c36;
+    --ink: #2c333d;
+    --muted: #6c7682;
+    --line: #dbe7f4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, "Segoe UI", Helvetica, sans-serif;
+    background: linear-gradient(135deg, #dce9f7 0%, #eef3f8 50%, #c9def2 100%);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 28px 12px 48px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .toolbar {
+    position: fixed; top: 14px; right: 18px; z-index: 10;
+    display: flex; gap: 8px;
+  }
+  .toolbar button {
+    border: 0; border-radius: 20px; padding: 9px 18px;
+    background: var(--blue); color: #fff; font-size: 13px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 4px 14px rgba(46,134,222,.35);
+  }
+  .toolbar button:hover { background: var(--blue-dark); }
+
+  .cv {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(30,60,100,.22);
+    display: grid;
+    grid-template-columns: 68mm 142mm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .side { background: var(--dark); color: #fff; display: flex; flex-direction: column; }
+  .side-top { padding: 14mm 7mm 9mm; }
+  .photo {
+    width: 44mm; height: 44mm; border-radius: 50%;
+    border: 4px solid #fff; overflow: hidden; margin: 0 0 0 auto;
+    box-shadow: 0 6px 20px rgba(0,0,0,.28);
+    background: #d9e7f5;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+
+  .side-pill {
+    display: inline-block;
+    background: var(--blue); color: #fff;
+    font-family: Georgia, "Times New Roman", serif; font-style: italic;
+    font-size: 15px; letter-spacing: .4px;
+    padding: 6px 20px; border-radius: 20px;
+    margin: 11mm auto 6mm; display: block; width: fit-content;
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+  }
+  .contact { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .contact li { display: flex; align-items: flex-start; gap: 9px; }
+  .icon {
+    flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue); display: grid; place-items: center; margin-top: 1px;
+  }
+  .icon svg { width: 11px; height: 11px; fill: #fff; }
+  .contact .label { font-size: 7px; letter-spacing: 1.4px; color: #9fb0c4; font-weight: 700; }
+  .contact .val { font-size: 9.5px; color: #fff; line-height: 1.35; word-break: break-word; }
+  .contact a { color: #fff; text-decoration: none; }
+
+  .skills { background: var(--blue); padding: 7mm 7mm 9mm; flex: 1; }
+  .skills .side-pill {
+    background: var(--dark); margin: 0 auto 7mm;
+    font-size: 15px; padding: 6px 22px;
+  }
+  .skill { margin-bottom: 6.5px; }
+  .skill-name {
+    font-size: 8.5px; letter-spacing: .8px; font-weight: 700;
+    color: #fff; text-transform: uppercase; margin-bottom: 4px;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(255,255,255,.75); }
+  .dot.on { background: #fff; }
+
+  .sign {
+    background: var(--dark); padding: 9mm 7mm 11mm; text-align: center;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .sign .script {
+    font-family: "Segoe Script", "Brush Script MT", Georgia, serif;
+    font-style: italic; font-size: 26px; color: #7fb8f2; letter-spacing: 1px;
+  }
+  .sign .small { font-size: 7px; letter-spacing: 1.6px; color: #8fa2b8; margin-top: 4px; text-transform: uppercase; }
+
+  /* ---------- MAIN ---------- */
+  .main { padding: 12mm 12mm 10mm 11mm; background: #fff; }
+  .socials { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 5mm; }
+  .socials a {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--blue);
+    display: grid; place-items: center; text-decoration: none;
+  }
+  .socials svg { width: 12px; height: 12px; fill: #fff; }
+
+  .name {
+    font-size: 27px; line-height: 1.05; font-weight: 800; letter-spacing: .5px;
+    color: var(--ink); text-transform: uppercase;
+  }
+  .role {
+    display: inline-block; background: var(--dark); color: #fff;
+    font-size: 11px; letter-spacing: 2.6px; font-weight: 700; text-transform: uppercase;
+    padding: 5px 26px 5px 14px; border-radius: 0 20px 20px 0;
+    margin: 3px 0 0 -11mm;
+  }
+  .intro {
+    font-size: 9px; line-height: 1.5; color: var(--muted);
+    margin: 4mm 0 6mm; max-width: 116mm;
+  }
+
+  .section { margin-bottom: 6.5mm; }
+  .sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4mm; }
+  .sec-num {
+    background: var(--dark); color: #fff; font-size: 15px; font-weight: 800;
+    width: 21px; height: 24px; display: grid; place-items: center;
+    border-radius: 3px;
+  }
+  .sec-title {
+    font-size: 12.5px; font-weight: 800; letter-spacing: 1.5px;
+    color: var(--ink); text-transform: uppercase;
+  }
+  .sec-line { flex: 1; height: 2px; background: var(--blue); }
+
+  .item { margin-bottom: 3.4mm; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5px; flex-wrap: wrap; }
+  .tag {
+    background: var(--blue); color: #fff; font-size: 7.5px; font-weight: 700;
+    padding: 2.5px 8px; border-radius: 10px; white-space: nowrap; letter-spacing: .3px;
+  }
+  .item-title { font-size: 9px; font-weight: 700; letter-spacing: .5px; color: var(--ink); text-transform: uppercase; }
+  .item-sub { font-size: 8px; color: var(--blue-dark); font-weight: 700; }
+  .item-desc { font-size: 8.2px; line-height: 1.45; color: var(--muted); }
+  .item-desc a { color: var(--blue-dark); text-decoration: none; }
+
+  .edu-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+
+  .org-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; }
+  .org-list .org { font-size: 8.2px; line-height: 1.4; color: var(--muted); }
+  .org-list .org b { color: var(--ink); }
+
+  .cert-list { list-style: none; display: grid; gap: 2px; }
+  .cert-list li { font-size: 8.1px; line-height: 1.4; color: var(--muted); padding-left: 10px; position: relative; }
+  .cert-list li::before { content: ""; position: absolute; left: 0; top: 4.5px; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .cv { box-shadow: none; width: 210mm; min-height: 297mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Cetak / Simpan PDF</button></div>
+
+<div class="cv">
+  <aside class="side">
+    <div class="side-top">
+      <div class="photo"><img src="foto.jpg" alt="Rubu Yafo Putra Masneno"></div>
+      <span class="side-pill">Contact me</span>
+      <ul class="contact">
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></span>
+          <div><div class="label">ADDRESS</div><div class="val">Yogyakarta, Indonesia</div></div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></span>
+          <div><div class="label">PHONE</div><div class="val">082248374274</div></div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+          <div><div class="label">EMAIL</div><div class="val"><a href="mailto:rubumasneno@gmail.com">rubumasneno@gmail.com</a></div></div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14A8.02 8.02 0 014 12c0-.68.09-1.35.26-2h3.38a16.45 16.45 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.08 14.08 0 010-4h4.68a14.08 14.08 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.45 16.45 0 000-4h3.38c.17.65.26 1.32.26 2s-.09 1.35-.26 2h-3.38z"/></svg></span>
+          <div><div class="label">WEB</div><div class="val"><a href="https://github.com/rubuproject" target="_blank">github.com/rubuproject</a></div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="skills">
+      <span class="side-pill">Pro skills</span>
+      <div class="skill"><div class="skill-name">JavaScript</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></div></div>
+      <div class="skill"><div class="skill-name">PHP</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div></div>
+      <div class="skill"><div class="skill-name">HTML &amp; CSS</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i></div></div>
+      <div class="skill"><div class="skill-name">Git &amp; GitHub</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div></div>
+      <div class="skill"><div class="skill-name">UI &amp; Visual Design</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i></div></div>
+      <div class="skill"><div class="skill-name">Editing &amp; Fotografi</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div></div>
+      <div class="skill"><div class="skill-name">Java / Python (Dasar)</div><div class="dots"><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
+    </div>
+
+    <div class="sign">
+      <div class="script">Rubu Yafo</div>
+      <div class="small">Curriculum Vitae · 2026</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="socials">
+      <a href="https://github.com/rubuproject" target="_blank" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+      <a href="mailto:rubumasneno@gmail.com" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+    </div>
+
+    <h1 class="name">Rubu Yafo<br>Putra Masneno</h1>
+    <div class="role">Frontend Developer</div>
+    <p class="intro">Mahasiswa Informatika semester 3 di Universitas Teknologi Digital Indonesia (UTDI) dengan fokus pada pengembangan antarmuka web menggunakan JavaScript, HTML, CSS, dan PHP. Berpengalaman mendampingi siswa PKL serta aktif di organisasi kampus.</p>
+
+    <section class="section">
+      <div class="sec-head"><span class="sec-num">1</span><span class="sec-title">Pendidikan</span><span class="sec-line"></span></div>
+      <div class="item">
+        <div class="item-head"><span class="tag">2025 – 2029</span><span class="item-title">Universitas Teknologi Digital Indonesia (UTDI)</span></div>
+        <div class="item-desc">Mahasiswa aktif Program Studi Informatika · Semester 3 · Yogyakarta, Indonesia</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><span class="sec-num">2</span><span class="sec-title">Pengalaman</span><span class="sec-line"></span></div>
+      <div class="item">
+        <div class="item-head"><span class="tag">Aktif</span><span class="item-title">Student Staff</span><span class="item-sub">· UTDI</span></div>
+        <div class="item-desc">Mendukung pelaksanaan kegiatan mahasiswa serta kebutuhan operasional universitas di lingkungan kampus UTDI.</div>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="tag">Aktif</span><span class="item-title">Mentor Praktik Kerja Lapangan (PKL)</span><span class="item-sub">· UTDI</span></div>
+        <div class="item-desc">Membimbing dan mendampingi siswa PKL selama praktik, membantu adaptasi, serta memberikan arahan teknis dan profesional.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><span class="sec-num">3</span><span class="sec-title">Proyek</span><span class="sec-line"></span></div>
+      <div class="item">
+        <div class="item-head"><span class="tag">JavaScript · HTML · CSS</span><span class="item-title">Mengerjakan Project Berbasis Algoritma dan Game Website</span></div>
+        <div class="item-desc">Source: <a href="https://github.com/rubuproject/algo-quest">github.com/rubuproject/algo-quest</a></div>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="tag">JavaScript · HTML · CSS</span><span class="item-title">PORTO — Situs Portofolio Personal</span></div>
+        <div class="item-desc">Halaman profil, proyek, keahlian, dan kontak dengan tata letak responsif, navigasi antarbagian, animasi konten, serta tautan langsung ke repositori GitHub. <a href="https://github.com/rubuproject/porto">github.com/rubuproject/porto</a></div>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="tag">PHP · JS · CSS · JSON</span><span class="item-title">SEPATUKU — Katalog Marketplace Sepatu</span></div>
+        <div class="item-desc">Katalog produk berbasis data JSON dengan pencarian, filter harga dan rating, pengurutan harga/terbaru, paginasi 10 produk per halaman, serta wishlist yang diproses di sisi server. <a href="https://github.com/rubuproject/projectphp">github.com/rubuproject/projectphp</a></div>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="tag">Website</span><span class="item-title">Mengembangkan Website Sekolah</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><span class="sec-num">4</span><span class="sec-title">Organisasi</span><span class="sec-line"></span></div>
+      <div class="org-list">
+        <div class="org"><b>HIMAFORKA</b> — Divisi Networking, menjalin kerja sama dengan pihak di luar kampus</div>
+        <div class="org"><b>UKM Informatika dan Komputer (IK)</b> — Divisi Publikasi</div>
+        <div class="org"><b>PMK Exodus</b> — Divisi Kerohanian dan Humas</div>
+        <div class="org"><b>Paduan Suara</b> — Pianis dan penyanyi</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><span class="sec-num">5</span><span class="sec-title">Sertifikat &amp; Pelatihan</span><span class="sec-line"></span></div>
+      <ul class="cert-list">
+        <li>Pelatihan Pembuatan Desain Iklan Digital — UKM IK UTDI &amp; PT. Agenzi Digital Mandiri (2026)</li>
+        <li>Latihan Kader Himaforka "The IT Architect" (2026)</li>
+        <li>Pelatihan Dasar Kepemimpinan / PDD — UKM IK (2026)</li>
+        <li>PyJo Meetup UTDI (2026)</li>
+        <li>Latihan Kader UKM Informatika dan Komputer (2025)</li>
+        <li>Green Social Impact #2 — PIM Yogyakarta (2026)</li>
+        <li>Panitia Christmas Camp PMK Exodus (2025)</li>
+        <li>Panitia Kuliah Umum "Engineering the Digital World" (2026)</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>
